@@ -17,14 +17,19 @@ jobs:
         shell: bash
         run: |
           node --check visuals.js
+          node --check audio.js
           node --input-type=module <<'JS'
           import { readFileSync, existsSync } from 'node:fs';
           import { Script } from 'node:vm';
           const html = readFileSync('index.html', 'utf8');
-          for (const asset of ['visuals.css', 'visuals.js']) {
+          for (const asset of ['visuals.css', 'visuals.js', 'audio.js']) {
             if (!html.includes('"' + asset + '"') || !existsSync(asset)) {
               throw new Error('Missing local asset: ' + asset);
             }
+          }
+          for (const clip of ['round-1', 'round-2', 'round-3', 'fight']) {
+            const wav = readFileSync('audio/' + clip + '.wav');
+            if (wav.toString('ascii', 0, 4) !== 'RIFF') throw new Error('Invalid voice clip: ' + clip);
           }
           const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
           if (!scripts.length) throw new Error('Missing game script');

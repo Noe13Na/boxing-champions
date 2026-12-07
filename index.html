@@ -2,12 +2,13 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090d17"><title>Boxing Champions</title>
 <style>
 :root{--gold:#f4c45e;--red:#ef4854;--blue:#54b8ff;--ink:#f5f1e8;--muted:#a7b0c0}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080c15;color:var(--ink);font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 25%,#28344a,#090d17 70%)}.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(120deg,rgba(5,8,15,.78),rgba(5,8,15,.5))}.panel{width:min(960px,100%);max-height:94%;overflow:auto;background:linear-gradient(145deg,rgba(24,32,48,.97),rgba(10,15,25,.97));border:1px solid rgba(244,196,94,.4);border-radius:18px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 70px #000b}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:12px;font-weight:900;text-transform:uppercase}.logo{font-size:clamp(38px,7vw,76px);font-weight:1000;line-height:.88;letter-spacing:-.06em;margin:12px 0}.logo span{color:var(--gold)}.sub{color:var(--muted);line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{border:0;border-radius:10px;padding:14px 20px;font-weight:900;letter-spacing:.04em;background:linear-gradient(135deg,#f8d77d,#d99a32);color:#17120a;box-shadow:0 5px 0 #8e5d1c}.btn.secondary{background:#273449;color:#f5f1e8;box-shadow:0 5px 0 #111b2a;border:1px solid #52627a}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8e5d1c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}.fighter{background:linear-gradient(160deg,#26344b,#111827);border:1px solid #46556c;border-radius:13px;padding:14px;text-align:center;cursor:pointer;transition:.15s}.fighter.selected{border:2px solid var(--gold);box-shadow:0 0 20px #f4c45e55}.portrait{height:112px;display:flex;align-items:center;justify-content:center;font-size:72px;filter:drop-shadow(0 8px 8px #0009)}.fighter strong{display:block;font-size:17px}.fighter small{display:block;color:var(--muted);margin-top:5px}.stats{display:flex;gap:5px;margin-top:10px}.stats i{height:5px;flex:1;background:#526078;border-radius:5px}.stats i.on{background:var(--gold)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{padding:7px 10px;border:1px solid #53617a;border-radius:30px;color:var(--gold);font-size:12px;font-weight:bold}.hidden{display:none!important}#hud{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 2px 5px #000}.healthbox{width:min(38vw,360px)}.name{font-weight:900;font-size:clamp(13px,2vw,19px);margin-bottom:6px}.bar{height:15px;background:#121722;border:2px solid #d7dce4;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#5ad18c,#b5e65a);transition:width .15s}.fill.enemy{background:linear-gradient(90deg,#ffb04c,#ee4354)}#roundInfo{text-align:center;font-weight:900;color:var(--gold);font-size:clamp(12px,2vw,18px)}#timer{font-size:clamp(26px,4vw,42px)}#message{position:absolute;top:25%;left:0;right:0;text-align:center;font-size:clamp(30px,7vw,72px);font-weight:1000;color:#fff;text-shadow:0 5px 20px #000;pointer-events:none}.controls{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}.controlgroup{display:flex;gap:9px;pointer-events:auto}.pad{width:clamp(54px,10vw,76px);height:clamp(54px,10vw,76px);border-radius:50%;border:2px solid #ffffff77;background:#18253bcc;color:white;font-size:22px;font-weight:900;box-shadow:0 5px 15px #0008;touch-action:none}.pad.hit{background:#8f2638dd;border-color:#ff9aa4}.pad.guard{background:#235b7ddd;border-color:#8bd7ff}.hint{position:absolute;bottom:105px;left:0;right:0;text-align:center;color:#e3e8ef99;font-size:12px;pointer-events:none}.result{text-align:center}.result .big{font-size:clamp(46px,9vw,90px);font-weight:1000;color:var(--gold)}@media(max-width:600px){.panel{padding:18px}.portrait{height:80px;font-size:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{padding:0 10px}.pad{width:58px;height:58px}.hint{bottom:82px}}
-</style><link rel="stylesheet" href="visuals.css"></head><body><div id="game"><canvas id="arena"></canvas><div id="hud" class="hidden"><div class="healthbox"><div class="name" id="pname">VOCÊ</div><div class="bar"><div id="php" class="fill"></div></div></div><div id="roundInfo"><div id="round">ROUND 1</div><div id="timer">1:00</div></div><div class="healthbox" style="text-align:right"><div class="name" id="ename">RIVAL</div><div class="bar"><div id="ehp" class="fill enemy"></div></div></div></div><div id="message"></div><div id="controls" class="controls hidden"><div class="controlgroup dpad"><button class="pad" data-key="up" aria-label="Ir para o fundo">▲</button><button class="pad" data-key="left" aria-label="Mover para a esquerda">◀</button><button class="pad" data-key="down" aria-label="Ir para a frente">▼</button><button class="pad" data-key="right" aria-label="Mover para a direita">▶</button></div><div class="controlgroup"><button class="pad guard" data-key="dodge" aria-label="Esquivar">↝</button><button class="pad guard" data-key="block" aria-label="Defender">🛡</button><button class="pad hit" data-key="jab">J</button><button class="pad hit" data-key="hook">H</button><button class="pad hit" data-key="upper">U</button></div></div><div id="hint" class="hint hidden">WASD ou setas mover · J jab · K cruzado · L uppercut · Espaço defender · Shift esquivar</div>
+</style><link rel="stylesheet" href="visuals.css"></head><body><div id="game"><canvas id="arena"></canvas><div id="hud" class="hidden"><div class="healthbox"><div class="name" id="pname">VOCÊ</div><div class="bar"><div id="php" class="fill"></div></div></div><div id="roundInfo"><div id="round">ROUND 1</div><div id="timer">1:00</div><div id="score" aria-label="Placar de rounds">0 × 0</div><button type="button" id="sound" aria-label="Som do jogo" aria-pressed="true">SOM LIGADO</button></div><div class="healthbox" style="text-align:right"><div class="name" id="ename">RIVAL</div><div class="bar"><div id="ehp" class="fill enemy"></div></div></div></div><div id="message" role="status"></div><div id="controls" class="controls hidden"><div class="controlgroup dpad"><button class="pad" data-key="up" aria-label="Ir para o fundo">▲</button><button class="pad" data-key="left" aria-label="Mover para a esquerda">◀</button><button class="pad" data-key="down" aria-label="Ir para a frente">▼</button><button class="pad" data-key="right" aria-label="Mover para a direita">▶</button></div><div class="controlgroup"><button class="pad guard" data-key="dodge" aria-label="Esquivar">↝</button><button class="pad guard" data-key="block" aria-label="Defender">🛡</button><button class="pad hit" data-key="jab">J</button><button class="pad hit" data-key="hook">H</button><button class="pad hit" data-key="upper">U</button></div></div><div id="hint" class="hint hidden">WASD ou setas mover · J jab · K cruzado · L uppercut · Espaço defender · Shift esquivar</div>
 <section id="home" class="screen"><div class="panel"><div class="eyebrow">Arcade boxing experience</div><div class="logo">BOXING<br><span>CHAMPIONS</span></div><p class="sub">Entre no ringue. Escolha seu lutador. Conquiste respeito e cinturões em combates cheios de ação.</p><div class="actions"><button class="btn" id="quick">LUTA RÁPIDA</button><button class="btn secondary" id="career">CAMPEONATO</button></div><p class="sub" style="font-size:12px;margin-top:22px">Jogo independente · Funciona no navegador · PC e celular</p></div></section>
 <section id="select" class="screen hidden"><div class="panel"><div class="topline"><div><div class="eyebrow">Primeiro passo</div><h1 style="margin:7px 0">Escolha seu lutador</h1></div><span class="tag" id="modeTag">LUTA RÁPIDA</span></div><p class="sub">Cada campeão tem seu próprio estilo. Escolha com sabedoria.</p><div class="grid" id="fighters"></div><div class="actions"><button class="btn" id="confirmFighter">CONTINUAR</button><button class="btn secondary" id="backHome">VOLTAR</button></div></div></section>
 <section id="opponent" class="screen hidden"><div class="panel"><div class="eyebrow">Próximo desafio</div><h1 id="oppTitle">Escolha seu adversário</h1><p class="sub" id="oppDesc">Quem vai encarar no ringue?</p><div class="grid" id="opponents"></div><div class="actions"><button class="btn" id="startFight">ENTRAR NO RINGUE</button><button class="btn secondary" id="backSelect">VOLTAR</button></div></div></section>
-<section id="result" class="screen hidden"><div class="panel result"><div class="eyebrow" id="resultEyebrow">FIM DE LUTA</div><div class="big" id="resultTitle">VITÓRIA!</div><h2 id="resultSub">Você venceu!</h2><p class="sub" id="resultText"></p><div class="actions" style="justify-content:center"><button class="btn" id="resultNext">CONTINUAR</button><button class="btn secondary" id="resultMenu">MENU PRINCIPAL</button></div></div></section></div>
+<section id="result" class="screen hidden"><div class="panel result"><div class="eyebrow" id="resultEyebrow">FIM DE LUTA</div><div class="big" id="resultTitle">VITÓRIA!</div><h2 id="resultSub">Você venceu!</h2><p id="resultScore"></p><p class="sub" id="resultText"></p><div class="actions" style="justify-content:center"><button class="btn" id="resultNext">CONTINUAR</button><button class="btn secondary" id="resultMenu">MENU PRINCIPAL</button></div></div></section></div>
 <script src="visuals.js"></script>
+<script src="audio.js"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('arena'),ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,scene='home',mode='quick',chosen=0,opponent=1,round=1,time=60,last=0,raf=0,player,enemy,keys={},fightDone=false,champStep=0,champWins=0,shake=0,particles=[];
 const roster=[{name:'RAFAEL “TROVÃO”',flag:'🇧🇷',style:'Nocauteador',power:5,speed:2,def:3,skin:'#a96845',short:'#c52f3c',glove:'#e83b4d',hair:'✦'},{name:'DIEGO “RELÂMPAGO”',flag:'🇲🇽',style:'Velocista',power:3,speed:5,def:3,skin:'#c9875d',short:'#2875bb',glove:'#f0c44d'},{name:'MARCUS “MURALHA”',flag:'🇺🇸',style:'Defensivo',power:3,speed:2,def:5,skin:'#75452f',short:'#303c58',glove:'#4ba8e8'},{name:'LUCA “PANTERA”',flag:'🇮🇹',style:'Contra-atacador',power:4,speed:4,def:3,skin:'#e0a77e',short:'#252c38',glove:'#a66be0'},{name:'ANDRÉ “BRASA”',flag:'🇧🇷',style:'Pressionador',power:4,speed:3,def:4,skin:'#8b543b',short:'#24764d',glove:'#f1f1f1'},{name:'IVAN “URSO”',flag:'🇷🇺',style:'Peso-pesado',power:5,speed:2,def:4,skin:'#e0b28e',short:'#45516d',glove:'#e7a33a'}];const bouts=[1,2,3,4];let ai=0;
@@ -39,9 +40,103 @@ function drawOpponents() {
   drawCards($('opponents'), roster.map((_, i) => i).filter(i => i !== chosen),
     opponent, index => { opponent = index; });
 }
-$('quick').onclick=()=>{mode='quick';$('modeTag').textContent='LUTA RÁPIDA';$('confirmFighter').textContent='ESCOLHER ADVERSÁRIO';drawRoster();show('select')};$('career').onclick=()=>{mode='career';champStep=0;champWins=0;chosen=0;$('modeTag').textContent='CAMPEONATO';$('confirmFighter').textContent='COMEÇAR CAMPEONATO';drawRoster();show('select')};$('backHome').onclick=()=>show('home');$('backSelect').onclick=()=>{drawRoster();show('select')};$('confirmFighter').onclick=()=>{if(mode==='career'){opponent=[1,2,3,4,5].filter(x=>x!==chosen)[0];prepareFight()}else{opponent=roster.findIndex((_,i)=>i!==chosen);drawOpponents();$('oppTitle').textContent='Escolha seu adversário';$('oppDesc').textContent='Selecione quem vai encarar no ringue.';show('opponent')}};$('startFight').onclick=prepareFight;
+$('quick').onclick=()=>{boxingSound.unlock();mode='quick';$('modeTag').textContent='LUTA RÁPIDA';$('confirmFighter').textContent='ESCOLHER ADVERSÁRIO';drawRoster();show('select')};$('career').onclick=()=>{boxingSound.unlock();mode='career';champStep=0;champWins=0;chosen=0;$('modeTag').textContent='CAMPEONATO';$('confirmFighter').textContent='COMEÇAR CAMPEONATO';drawRoster();show('select')};$('backHome').onclick=()=>show('home');$('backSelect').onclick=()=>{drawRoster();show('select')};$('confirmFighter').onclick=()=>{if(mode==='career'){opponent=[1,2,3,4,5].filter(x=>x!==chosen)[0];prepareFight()}else{opponent=roster.findIndex((_,i)=>i!==chosen);drawOpponents();$('oppTitle').textContent='Escolha seu adversário';$('oppDesc').textContent='Selecione quem vai encarar no ringue.';show('opponent')}};$('startFight').onclick=prepareFight;
 function prepareFight(){if(mode==='career'){let order=[1,2,3,4,5].filter(i=>i!==chosen);opponent=order[champStep%order.length];$('oppTitle').textContent=`ETAPA ${champStep+1} DE 5`;$('oppDesc').textContent='Vença para avançar no campeonato.'}startFight()}
-function startFight(){keys={};player={x:.32,y:.55,hp:100,stamina:100,guard:false,act:'idle',actT:0,hitT:0,knock:0,face:1,cd:0,dodge:0,dodgeCd:0,dx:0,dy:0};enemy={x:.68,y:.55,hp:100,stamina:100,guard:false,act:'idle',actT:0,hitT:0,knock:0,face:-1,cd:1};round=1;time=60;fightDone=false;particles=[];shake=0;$('pname').textContent=roster[chosen].name;$('ename').textContent=roster[opponent].name;show('fight');$('message').textContent='FIGHT!';setTimeout(()=>{if(scene==='fight')$('message').textContent=''},1000);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+let playerRounds = 0;
+let enemyRounds = 0;
+let phase = 'intro';
+let phaseUntil = 0;
+let announcementAt = 0;
+let overtime = false;
+
+function newFighter(x, face, cd) {
+  return {
+    x, y: .55, face, cd, hp: 100, stamina: 100, guard: false,
+    act: 'idle', actT: 0, hitT: 0, knock: 0, dodge: 0, dodgeCd: 0, dx: 0, dy: 0
+  };
+}
+
+function startFight() {
+  boxingSound.unlock();
+  playerRounds = enemyRounds = 0;
+  round = 1;
+  fightDone = false;
+  $('pname').textContent = roster[chosen].name;
+  $('ename').textContent = roster[opponent].name;
+  show('fight');
+  last = performance.now();
+  startRound(last);
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(loop);
+}
+
+function startRound(now) {
+  player = newFighter(.32, 1, 0);
+  enemy = newFighter(.68, -1, .65);
+  keys = {};
+  particles = [];
+  shake = 0;
+  time = 60;
+  overtime = false;
+  phase = 'intro';
+  announcementAt = now + 180;
+  phaseUntil = now + 1650;
+  $('message').textContent = round === 3 ? 'ROUND FINAL' : 'ROUND ' + round;
+}
+
+function finishRound(playerWon) {
+  if (phase !== 'active') return;
+  if (playerWon) playerRounds++;
+  else enemyRounds++;
+  boxingSound.bell();
+  phase = 'break';
+  phaseUntil = last + 2000;
+  const winner = roster[playerWon ? chosen : opponent].name;
+  $('message').textContent = playerWon ? 'VOCÊ VENCEU O ROUND' : winner + ' VENCEU O ROUND';
+}
+
+function updateRoundClock(now) {
+  if (phase === 'intro') {
+    if (announcementAt && now >= announcementAt) {
+      boxingSound.announce('round-' + round);
+      announcementAt = 0;
+    }
+    if (now >= phaseUntil) {
+      phase = 'active';
+      phaseUntil = now + 780;
+      $('message').textContent = 'FIGHT!';
+      boxingSound.bell();
+      boxingSound.announce('fight');
+    }
+  } else if (phase === 'break' && now >= phaseUntil) {
+    if (playerRounds === 2 || enemyRounds === 2) endFight(playerRounds === 2);
+    else {
+      round++;
+      startRound(now);
+    }
+  } else if (phase === 'active' && phaseUntil && now >= phaseUntil) {
+    phaseUntil = 0;
+    $('message').textContent = '';
+  }
+}
+
+function updateHud() {
+  $('php').style.width = player.hp + '%';
+  $('ehp').style.width = enemy.hp + '%';
+  $('round').textContent = round === 3 ? 'ROUND FINAL' : 'ROUND ' + round;
+  $('score').textContent = playerRounds + ' × ' + enemyRounds;
+  const seconds = Math.max(0, Math.ceil(time));
+  $('timer').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+const soundButton = $('sound');
+function showSoundSetting(enabled) {
+  soundButton.textContent = enabled ? 'SOM LIGADO' : 'SOM MUDO';
+  soundButton.setAttribute('aria-pressed', String(enabled));
+}
+showSoundSetting(boxingSound.isEnabled());
+soundButton.onclick = () => showSoundSetting(boxingSound.toggle());
+
 const MOVEMENT = { width: 800, depth: 410 };
 const punches = {
   jab: { duration: .28, impact: .135, cost: 9, reach: 130, damage: 7 },
@@ -93,7 +188,8 @@ function hitCheck(f,t) {
     x:point.x+(Math.random()-.5)*24,y:point.y-point.size*.76+(Math.random()-.5)*28,
     vx:(Math.random()-.5)*270,vy:-Math.random()*180,life:.35,color:t.guard?'#75caff':'#ffd36a'
   });
-  if(t.hp<=0)endFight(f===player);
+  boxingSound.hit(f.act,t.guard);
+  if(t.hp<=0 || overtime)finishRound(f===player);
 }
 function updateF(f,target,dt) {
   f.cd=Math.max(0,f.cd-dt);
@@ -125,7 +221,16 @@ function loop(now) {
   if(scene!=='fight')return;
   const dt=Math.min(.035,(now-last)/1000);
   last=now;
-  time-=dt;
+  const wasActive = phase === 'active';
+  updateRoundClock(now);
+  if (fightDone) return;
+  if (wasActive && phase === 'active') updateCombat(dt);
+  updateHud();
+  drawArena();
+  raf=requestAnimationFrame(loop);
+}
+function updateCombat(dt) {
+  time = Math.max(0, time - dt);
   player.face=enemy.x>=player.x?1:-1;
   enemy.face=-player.face;
   player.dodgeCd=Math.max(0,player.dodgeCd-dt);
@@ -140,24 +245,24 @@ function loop(now) {
   }
   aiThink(dt);
   updateF(player,enemy,dt);
-  if(!fightDone) updateF(enemy,player,dt);
-  if(time<=0&&!fightDone)endFight(player.hp>=enemy.hp);
+  if(phase === 'active') updateF(enemy,player,dt);
+  if(time === 0 && phase === 'active' && !overtime) {
+    if (player.hp === enemy.hp) {
+      overtime = true;
+      phaseUntil = 0;
+      $('message').textContent = 'EMPATE · O PRÓXIMO GOLPE DECIDE';
+    } else finishRound(player.hp > enemy.hp);
+  }
   particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;p.life-=dt});
   particles=particles.filter(p=>p.life>0);
   shake=Math.max(0,shake-25*dt);
-  $('php').style.width=player.hp+'%';
-  $('ehp').style.width=enemy.hp+'%';
-  $('round').textContent='ROUND '+round;
-  const seconds=Math.max(0,Math.ceil(time));
-  $('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-  drawArena();
-  if(!fightDone) raf=requestAnimationFrame(loop);
+
 }
 function drawArena(){
   boxingArt.frame(ctx,W,H,dpr,[[player,roster[chosen],chosen],[enemy,roster[opponent],opponent]],
     particles,shake,performance.now());
 }
-function endFight(playerWon){if(fightDone)return;fightDone=true;cancelAnimationFrame(raf);show('result');if(playerWon){$('resultTitle').textContent='VITÓRIA!';$('resultEyebrow').textContent='MÃO ERGUIDA';if(mode==='career'){champWins++;champStep++;if(champStep>=5){$('resultSub').textContent='VOCÊ É O CAMPEÃO!';$('resultText').textContent='Cinco vitórias! O cinturão agora é seu.';$('resultNext').textContent='VOLTAR AO MENU'}else{$('resultSub').textContent='VOCÊ AVANÇOU!';$('resultText').textContent=`Vitória ${champWins} de 5. O próximo desafiante está esperando.`;$('resultNext').textContent='PRÓXIMA LUTA'}}else{$('resultSub').textContent='Grande combate!';$('resultText').textContent='Você venceu por nocaute ou decisão. Quer outra luta?';$('resultNext').textContent='JOGAR NOVAMENTE'}}else{$('resultTitle').textContent='DERROTA';$('resultEyebrow').textContent='FIM DE LUTA';$('resultSub').textContent='O adversário levou essa.';$('resultText').textContent=mode==='career'?'No campeonato, você precisa vencer para avançar. Tente novamente!':'Treine, recupere o fôlego e volte ao ringue.';$('resultNext').textContent=mode==='career'?'TENTAR NOVAMENTE':'REVANCHE'}$('resultNext').onclick=()=>{if(mode==='career'&&playerWon&&champStep>=5){mode='quick';show('home')}else if(mode==='career'){prepareFight()}else{drawOpponents();show('opponent')}}}
+function endFight(playerWon){if(fightDone)return;fightDone=true;cancelAnimationFrame(raf);show('result');$('resultScore').textContent='PLACAR FINAL '+playerRounds+' × '+enemyRounds;if(playerWon){$('resultTitle').textContent='VITÓRIA!';$('resultEyebrow').textContent='MÃO ERGUIDA';if(mode==='career'){champWins++;champStep++;if(champStep>=5){$('resultSub').textContent='VOCÊ É O CAMPEÃO!';$('resultText').textContent='Cinco vitórias! O cinturão agora é seu.';$('resultNext').textContent='VOLTAR AO MENU'}else{$('resultSub').textContent='VOCÊ AVANÇOU!';$('resultText').textContent=`Vitória ${champWins} de 5. O próximo desafiante está esperando.`;$('resultNext').textContent='PRÓXIMA LUTA'}}else{$('resultSub').textContent='Grande combate!';$('resultText').textContent='Você venceu por nocaute ou decisão. Quer outra luta?';$('resultNext').textContent='JOGAR NOVAMENTE'}}else{$('resultTitle').textContent='DERROTA';$('resultEyebrow').textContent='FIM DE LUTA';$('resultSub').textContent='O adversário levou essa.';$('resultText').textContent=mode==='career'?'No campeonato, você precisa vencer para avançar. Tente novamente!':'Treine, recupere o fôlego e volte ao ringue.';$('resultNext').textContent=mode==='career'?'TENTAR NOVAMENTE':'REVANCHE'}$('resultNext').onclick=()=>{if(mode==='career'&&playerWon&&champStep>=5){mode='quick';show('home')}else if(mode==='career'){prepareFight()}else{drawOpponents();show('opponent')}}}
 $('resultMenu').onclick=()=>{cancelAnimationFrame(raf);show('home')};
 const keyMap = {
   a:'left',ArrowLeft:'left',d:'right',ArrowRight:'right',
@@ -165,7 +270,7 @@ const keyMap = {
   ' ':'block',shift:'dodge',j:'jab',k:'hook',l:'upper'
 };
 function press(key, on) {
-  if (scene !== 'fight' || !key) return;
+  if (scene !== 'fight' || !key || (on && phase !== 'active')) return;
   const fresh = on && !keys[key];
   keys[key] = on;
   if (fresh && key === 'dodge') dodge(player);
@@ -183,7 +288,7 @@ document.querySelectorAll('.pad').forEach(button=>{
 });
 addEventListener('keydown',event=>{
   const key=keyMap[event.key]||keyMap[event.key.toLowerCase()];
-  if(scene==='fight'&&key){event.preventDefault();press(key,true);}
+  if(scene==='fight'&&key&&!(event.target===soundButton&&key==='block')){event.preventDefault();press(key,true);}
 });
 addEventListener('keyup',event=>press(keyMap[event.key]||keyMap[event.key.toLowerCase()],false));
 addEventListener('blur',()=>{keys={};});

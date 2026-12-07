@@ -72,3 +72,19 @@
 .hint { bottom: auto; top: 15%; padding-inline: 12px; }
 #message { top: 30%; }
 @media (pointer: coarse) { #hint { display: none; } }
+#score { color: #fff6e3; font-size: clamp(13px, 2vw, 19px); font-variant-numeric: tabular-nums; }
+#sound {
+  pointer-events: auto;
+  margin-top: 5px;
+  padding: 5px 8px;
+  border: 1px solid #8291a4;
+  border-radius: 4px;
+  color: #fff6e3;
+  background: #111b2bee;
+  font: 700 clamp(8px, 1.2vw, 11px) Arial, sans-serif;
+  white-space: nowrap;
+}
+#sound:focus-visible { outline: 2px solid #ffcc79; outline-offset: 3px; }
+#hint { top: 21%; }
+#message { padding: 0 10px; text-wrap: balance; }
+#resultScore { color: var(--gold); font-weight: 900; font-variant-numeric: tabular-nums; }
