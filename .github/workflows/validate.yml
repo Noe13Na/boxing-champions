@@ -1,0 +1,32 @@
+name: Validate browser game
+on:
+  pull_request:
+  push:
+    branches: [main, melhorias-graficas]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check JavaScript syntax and local assets
+        shell: bash
+        run: |
+          node --check visuals.js
+          node --input-type=module <<'JS'
+          import { readFileSync, existsSync } from 'node:fs';
+          import { Script } from 'node:vm';
+          const html = readFileSync('index.html', 'utf8');
+          for (const asset of ['visuals.css', 'visuals.js']) {
+            if (!html.includes('"' + asset + '"') || !existsSync(asset)) {
+              throw new Error('Missing local asset: ' + asset);
+            }
+          }
+          const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
+          if (!scripts.length) throw new Error('Missing game script');
+          for (const [, source] of scripts) new Script(source, { filename: 'index.html' });
+          JS

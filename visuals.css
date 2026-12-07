@@ -1,0 +1,60 @@
+#game > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.screen { background: radial-gradient(ellipse at 62% 34%, #090f1822, #060913db); }
+.panel {
+  color: #edf1f7;
+  background: linear-gradient(150deg, #192638f5, #090f1df7 65%);
+  border: 1px solid #7c8ba44d;
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+}
+#home .panel { width: min(760px, 100%); padding: clamp(20px, 5vw, 55px); }
+.eyebrow { color: #ffc66c; }
+.logo, #message, .result .big {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-style: italic;
+  letter-spacing: .012em;
+  line-height: .95;
+}
+.logo { font-size: clamp(31px, 10vw, 106px); }
+.logo span { color: #ffbd65; text-shadow: 0 4px #693524; }
+.btn { border-radius: 5px; }
+.btn:focus-visible, .fighter:focus-visible, .pad:focus-visible { outline: 2px solid #fff4cb; outline-offset: 3px; }
+.fighter {
+  min-width: 0;
+  color: inherit;
+  border-radius: 6px;
+  border: 2px solid #5b728a66;
+  padding: 8px;
+  background: linear-gradient(165deg, #182637, #101826);
+}
+.fighter:hover { border-color: #abbccb; }
+.fighter.selected { background: #252934; }
+.fighter strong { font-size: clamp(11px, 1.8vw, 15px); }
+.portrait { height: auto; display: block; margin-bottom: 8px; overflow: hidden; border-radius: 3px; filter: none; }
+.portrait canvas { width: 100%; display: block; }
+#hud { align-items: start; padding: clamp(10px, 2.7vw, 30px); }
+.healthbox {
+  width: min(39vw, 390px);
+  min-width: 0;
+  background: linear-gradient(#19253aeb, #0a1120df);
+  border: 1px solid #748fa170;
+  border-radius: 6px;
+  padding: clamp(5px, 1vw, 11px);
+}
+.name { font-style: italic; letter-spacing: .04em; }
+.bar { height: clamp(10px, 1.75vw, 19px); border-radius: 3px; border-color: #617088; }
+.fill { background: linear-gradient(#98f1ff, #2584d1 55%, #186ba5); }
+.fill.enemy { margin-left: auto; background: linear-gradient(#ffd2a6, #ee5e54 55%, #c33243); }
+#roundInfo { text-shadow: 0 2px 5px #060911; }
+#timer { color: #fff6e3; font-variant-numeric: tabular-nums; }
+.pad { border-radius: 12px; }
+.pad:active { filter: brightness(1.28); }
+@media (max-width: 600px) {
+  .pad { width: clamp(36px, 12vw, 58px); height: clamp(36px, 12vw, 58px); }
+  .controlgroup { gap: 5px; }
+  .name { font-size: clamp(9px, 2.8vw, 13px); }
+  .hint { bottom: 82px; padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fighter, .fill { transition: none; }
+}
