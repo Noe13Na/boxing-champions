@@ -58,3 +58,17 @@
 @media (prefers-reduced-motion: reduce) {
   .fighter, .fill { transition: none; }
 }
+.controls { bottom: max(12px, env(safe-area-inset-bottom)); align-items: center; }
+.dpad { display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: repeat(2, auto); gap: 4px; }
+.dpad [data-key="up"] { grid-column: 2; }
+.dpad [data-key="left"] { grid-column: 1; grid-row: 2; }
+.dpad [data-key="down"] { grid-column: 2; grid-row: 2; }
+.dpad [data-key="right"] { grid-column: 3; grid-row: 2; }
+.pad {
+  width: clamp(31px, 8.2vw, 62px);
+  height: clamp(36px, 9vw, 60px);
+  font-size: clamp(13px, 3.1vw, 21px);
+}
+.hint { bottom: auto; top: 15%; padding-inline: 12px; }
+#message { top: 30%; }
+@media (pointer: coarse) { #hint { display: none; } }
